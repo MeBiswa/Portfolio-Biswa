@@ -276,12 +276,20 @@ export function renderToolsSection(toolsData) {
       children: cardContent
     });
     card.classList.add('tool-card', 'tool-card--featured');
+    if (tool.flagship) {
+      card.classList.add('tool-card--flagship');
+    }
 
     const wrapper = createFadeInWrapper({
       direction: 'up',
       delay: index * 200,
       children: card
     });
+
+    // Flagship project spans the full grid width
+    if (tool.flagship) {
+      wrapper.style.gridColumn = '1 / -1';
+    }
 
     grid.appendChild(wrapper);
   });

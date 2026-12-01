@@ -15,9 +15,13 @@ import { createFadeInWrapper } from '../components/fade-in.js';
  */
 function getResponsibilityIcon(text) {
   const lower = text.toLowerCase();
+  if (lower.includes('troubleshoot') || lower.includes('methodserver')) return '🐞';
+  if (lower.includes('annotation') || lower.includes('build/deployment')) return '🏗️';
+  if (lower.includes('migration') && lower.includes('bulk')) return '📦';
   if (lower.includes('acl') || lower.includes('access control')) return '🔐';
   if (lower.includes('workflow')) return '⚙️';
-  if (lower.includes('lifecycle')) return '🔄';
+  if (lower.includes('java customization') || lower.includes('lifecycle')) return '🔄';
+  if (lower.includes('migration')) return '🗄️';
   if (lower.includes('sql') || lower.includes('query') || lower.includes('database')) return '📊';
   if (lower.includes('xml') || lower.includes('xsl')) return '🧩';
   if (lower.includes('full-stack') || lower.includes('fullstack') || lower.includes('full stack') || lower.includes('application')) return '💻';
@@ -74,8 +78,12 @@ export function renderExperienceSection(experienceData) {
       gap: '16px',
       flexWrap: 'wrap'
     });
-    sysLabels.innerHTML = '<span>ENV: ZF PLM CORE</span><span>STATUS: ACTIVE</span><span>ROLE: ENGINEERING TRAINEE</span>';
-    cardContent.appendChild(sysLabels);
+    (item.labels || []).forEach(text => {
+      const span = document.createElement('span');
+      span.textContent = text;
+      sysLabels.appendChild(span);
+    });
+    if (sysLabels.children.length > 0) cardContent.appendChild(sysLabels);
 
     // Company name
     const company = document.createElement('h3');
@@ -99,6 +107,24 @@ export function renderExperienceSection(experienceData) {
 
     cardContent.appendChild(roleRow);
 
+    // Professional summary
+    if (item.summary) {
+      const summary = document.createElement('p');
+      summary.className = 'timeline__summary';
+      summary.textContent = item.summary;
+      Object.assign(summary.style, {
+        margin: '0.75rem 0 1rem',
+        padding: '10px 14px',
+        borderLeft: '2px solid var(--highlight)',
+        background: 'rgba(100, 255, 218, 0.05)',
+        borderRadius: '4px',
+        color: 'var(--text-secondary)',
+        fontSize: '0.9rem',
+        lineHeight: '1.6'
+      });
+      cardContent.appendChild(summary);
+    }
+
     // Responsibilities list with category icons
     if (item.responsibilities && item.responsibilities.length > 0) {
       const respList = document.createElement('ul');
@@ -121,11 +147,24 @@ export function renderExperienceSection(experienceData) {
       cardContent.appendChild(respList);
     }
 
-    // Achievements section
+    // Technology tags
+    if (item.techTags && item.techTags.length > 0) {
+      const tags = document.createElement('div');
+      tags.style.cssText = 'display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px;';
+      item.techTags.forEach(t => {
+        const tag = document.createElement('span');
+        tag.className = 'tool-card__tag';
+        tag.textContent = t;
+        tags.appendChild(tag);
+      });
+      cardContent.appendChild(tags);
+    }
+
+    // Achievements / key projects section
     if (item.achievements && item.achievements.length > 0) {
       const achieveHeading = document.createElement('h5');
       achieveHeading.className = 'timeline__achievements-heading';
-      achieveHeading.textContent = 'Key Achievements & Products Built';
+      achieveHeading.textContent = item.achievementsHeading || 'Key Achievements & Products Built';
       cardContent.appendChild(achieveHeading);
 
       const achieveList = document.createElement('ul');

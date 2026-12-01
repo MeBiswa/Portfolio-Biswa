@@ -6,7 +6,7 @@
 export const PortfolioConfig = {
   personal: {
     name: "Biswa Prakash Acharya",
-    title: "Windchill PLM Engineer | Java | Enterprise Systems",
+    title: "Windchill PLM Engineer | Business Analyst | Enterprise Systems",
     location: "Pune, India",
     email: "acharyabiswaprakash06@gmail.com",
     phone: "+91-8984291205",
@@ -16,45 +16,50 @@ export const PortfolioConfig = {
 
   hero: {
     name: "BISWA PRAKASH ACHARYA",
-    title: "Windchill PLM Engineer | Java | Enterprise Systems",
-    skillTags: ["Java", "SQL", "XML", "Windchill", "ACL", "PLM", "System Design"],
-    subtitle: "Building enterprise tools and PLM-driven solutions",
+    title: "Windchill PLM Engineer | Business Analyst | Enterprise Systems",
+    titlePhrases: ["Windchill Engineer", "PLM Systems Developer", "Business Analyst", "Enterprise Tool Builder"],
+    skillTags: ["Java", "SQL", "XML", "Windchill", "ACL", "PLM", "Power BI", "Power Automate", "Business Analysis", "System Design"],
+    subtitle: "Building enterprise tools, PLM-driven solutions and business analysis for digital transformation",
+    statusItems: ["PLM Systems Active", "Enterprise Tools Deployed", "Business Analysis Enabled"],
     backgroundImage: "assets/hero-bg.jpg",
     resumeUrl: "assets/BISWA_RESUME_2026.pdf"
   },
 
   about: {
     profileImage: "assets/profile.jpg",
-    description: "Windchill PLM professional with experience in customization, ACL analysis, enterprise tool development, and system debugging.",
+    description: "Windchill PLM professional with hands-on experience in customization, lifecycle management, workflows, access control, QuerySpec and Persistence APIs. Builds enterprise tools and automation, and combines this with business analysis using Power BI, Power Automate and SharePoint to turn engineering and supplier data into governance, reporting and decision support.",
     stats: [
-      { label: "Tools Built", value: "3" },
+      { label: "Tools Built", value: "4" },
       { label: "Technologies", value: "10+" },
-      { label: "Domain", value: "PLM" }
+      { label: "Domain", value: "PLM & Business Analysis" }
     ]
   },
 
   experience: [
     {
-      company: "ZF Friedrichshafen AG",
-      role: "Engineering Trainee – IT PLM Core",
+      company: "ZF Friedrichshafen",
+      role: "Engineer Trainee – IT PLM Core (Windchill-Development)",
       period: "Nov 2025 – Present",
+      labels: ["ENV: ZF PLM CORE", "STATUS: ACTIVE", "ROLE: ENGINEER TRAINEE"],
+      summary: "PLM Engineer with hands-on experience in PTC Windchill customization, lifecycle management, workflows, access control, QuerySpec, Persistence APIs, and enterprise integrations. Experienced in developing Windchill utilities, data migration solutions, workflow enhancements, and automation tools.",
       responsibilities: [
-        "Windchill lifecycle customization",
-        "Workflow, roles, and OIR configuration",
-        "ACL access analysis",
-        "SQL reporting and QML",
-        "XML configuration",
-        "Full-stack development inside Windchill"
+        "Developed and enhanced Windchill Java customizations involving WTDocument, WTPart, QuerySpec, PersistenceHelper, Lifecycle APIs, and Transaction Management",
+        "Built bulk-processing utilities for lifecycle reassignment, Excel-driven object updates, and Windchill data migration activities",
+        "Investigated and resolved UI, Attribute Layout, ACL, and Access Control issues using Type & Attribute Management, Layout Configuration, and Windchill Administration tools",
+        "Performed analysis of Windchill Annotation Processing Framework, generated artifacts (_*.java, .class, .ClassInfo.ser), and build/deployment processes using ANT and custom build configurations",
+        "Participated in workflow optimization, lifecycle management, security role analysis, group/user management, and OData interface investigations",
+        "Worked on Windchill customization troubleshooting using MethodServer logs, stack trace analysis, cache analysis, and performance investigations",
+        "Supported PLM data migration, context/library administration, document management, and enterprise process automation initiatives"
       ],
+      techTags: ["WTPart", "WTDocument", "WTChangeOrder2", "QuerySpec", "PersistenceHelper", "Form Processors", "Validators", "Event Listeners", "OData", "ESI", "QML", "ANT", "Lifecycle & Workflow", "ACL"],
+      achievementsHeading: "Key Projects",
       achievements: [
-        "Built ACL Automation System (frontend + backend) for automated access analysis across PLM systems",
-        "Developed BIZILOGS – a full-stack business intelligence platform with AI-assisted insights (BISWA) and MongoDB storage",
-        "Built PhysicsAI – a structural intelligence platform combining physics, ML, and digital twin for real-time failure prediction",
-        "Designed and delivered enterprise PLM solutions including workflow configuration, ACL optimization, and system-level customizations"
+        "ACL Automation System: end-to-end ACL monitoring, comparison and governance reporting with zero manual intervention, handling datasets above 1 million records (Node.js, PowerShell, CSV Processing, Task Scheduler)",
+        "BIZILOGS: full-stack business intelligence platform with role-based access, organizational hierarchy visualization and an AI assistant (Node.js, Express.js, MongoDB, REST APIs)",
+        "PhysicsAI: physics-informed structural intelligence platform combining analytical mechanics, ML and digital twin feedback for real-time failure prediction (Python, Streamlit, FastAPI)"
       ]
     }
   ],
-
   skills: [
     {
       category: "PLM & Tools",
@@ -83,6 +88,15 @@ export const PortfolioConfig = {
       ]
     },
     {
+      category: "Business Intelligence & Automation",
+      skills: [
+        { name: "Power BI & DAX", proficiency: 75 },
+        { name: "Power Query", proficiency: 70 },
+        { name: "Power Automate", proficiency: 70 },
+        { name: "Microsoft Lists / SharePoint", proficiency: 70 }
+      ]
+    },
+    {
       category: "Other",
       skills: [
         { name: "Azure AI", proficiency: 65 },
@@ -94,6 +108,46 @@ export const PortfolioConfig = {
   ],
 
   toolsBuilt: [
+    {
+      name: "Supplier Innovation Intelligence Platform",
+      flagship: true,
+      icon: "network",
+      badge: "★ Flagship Project",
+      description: "A unified enterprise platform for managing supplier innovation, idea intake, approval workflows, benefits realization, technology scouting, and AI-powered executive decision support.",
+      solves: "Supplier innovation is often managed across SharePoint Lists, Excel trackers, Power Automate workflows, Outlook, Teams and Power BI. That causes fragmented visibility, data duplication, governance gaps, manual follow-ups, delayed decisions and limited benefits tracking. This platform consolidates the complete lifecycle into one place.",
+      metrics: [
+        "✓ Single source of truth",
+        "✓ Improved governance and supplier visibility",
+        "✓ Faster decision making",
+        "✓ Benefits realization monitoring and value leakage identification",
+        "✓ Executive reporting capability"
+      ],
+      highlights: [
+        "Status: Active Development",
+        "Type: Enterprise Web Application",
+        "Role: Business Analyst | Product Designer | Solution Architect | AI Integration Lead",
+        "Demonstrates: Business Analysis, Product Thinking, Digital Transformation, Enterprise Process Design, Workflow Automation, Executive Reporting, AI-Driven Decision Support"
+      ],
+      workflow: "Idea Intake → Innovation Events → Supplier Collaboration → Evaluation → Approval Workflow → Portfolio Management → Benefits Realization → Technology Scouting → Executive Reporting → AI-Powered Insights",
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Recharts", "Python", "FastAPI", "SQLite", "Azure OpenAI (planned)"],
+      features: [
+        "Executive Dashboard: KPI Monitoring, Portfolio Health, Risk Monitoring, Strategic Recommendations",
+        "Supplier Innovation Management: Idea Repository, Supplier Scorecards, Supplier Maturity Assessment, Benchmarking",
+        "Innovation Event Hub: Innovation Workshops, Supplier Innovation Days, Action Tracking, Follow-up Management",
+        "Approval Workflow Engine: Business Review, Technical Review, Innovation Board Review, Governance Controls",
+        "Benefits Realization: Expected vs Actual Value, Value Leakage Analysis, Financial Validation, Portfolio ROI Tracking",
+        "Technology Scouting: Emerging Technology Tracking, Trend Analysis, Technology Benchmarking",
+        "Knowledge Repository: Lessons Learned, Best Practices, Innovation Success Stories",
+        "AI Innovation Copilot: Executive Insights, Portfolio Analysis, Supplier Recommendations, Trend Discovery",
+        "Architecture: Supplier → SharePoint / Excel / Events → Innovation Intake Layer → Workflow Engine → Portfolio & Benefits Management → Knowledge Repository → AI Copilot → Executive Dashboard",
+        "Conceptual integrations: SharePoint, Power Automate, Microsoft Teams, Outlook, Excel, Power BI",
+        "Achievements: End-to-End Business Process Design, Enterprise UX Design, Digital Transformation Thinking, Supplier Innovation Lifecycle Management, Portfolio Management, Benefits Realization Framework, Governance & Workflow Design, AI-Augmented Decision Support",
+        "Approach: Mapped the end-to-end lifecycle, defined governance gates and KPIs, then designed one platform around the process rather than individual tools",
+        "Lessons learned: Start from the process and governance model, not the tooling. Agree KPI definitions early and keep the data model simple enough for business owners to trust",
+        "Roadmap: Live SharePoint and Power Automate connectors, Azure OpenAI powered copilot, role-based access with audit trail, predictive scoring of ideas"
+      ],
+      aiHighlight: "A next-generation Supplier Innovation Management Platform inspired by real-world processes involving SharePoint, Power Automate, Excel and Power BI, consolidated into a unified enterprise solution. Benefits listed are design goals; the platform is still in active development."
+    },
     {
       name: "ACL Automation System",
       description: "End-to-end automation system that detects, analyzes, and reports ACL changes across Windchill environments with zero manual intervention.",
@@ -186,6 +240,7 @@ export const PortfolioConfig = {
     }
   ],
 
+
   projects: [
     {
       title: "Oscillatory Transient Mitigation and Voltage Stability Enhancement",
@@ -240,6 +295,21 @@ export const PortfolioConfig = {
   ],
 
   projectExperience: [
+    {
+      organization: "Supplier Innovation & Value Management",
+      role: "Power BI, Microsoft Lists & Power Automate Solution",
+      period: "Project",
+      details: [
+        "Built a Supplier Innovation & Value Management solution using Microsoft Lists, Power BI, SharePoint concepts, and Power Automate",
+        "Created the SupplierInnovation_LargeDataset list with custom columns, innovation stage tracking, list views, permissions and version history",
+        "Power BI: Power Query, data cleaning and transformation, data modeling, relationships, date table, DAX measures, KPI cards, conditional formatting, drillthrough, tooltips, slicers, RLS and Power BI Service publishing",
+        "DAX used: SUM, COUNTROWS, CALCULATE, DIVIDE, IF, SWITCH, DISTINCTCOUNT, CALENDAR, TODAY, DATEDIFF",
+        "Dashboards: Executive Summary, Savings Analytics, Cost Avoidance Analytics, Supplier Performance, Owner Performance, Risk & Escalation, Project Tracker",
+        "Power Automate: Delayed Project Email Alert, Innovation Approval Workflow, Approval / Rejection Notifications, Automated Governance Process",
+        "Applied supplier innovation lifecycle, innovation governance, KPI reporting, supplier scorecards, benefits realization, value leakage, savings, cost avoidance, ROI and executive reporting"
+      ],
+      tags: ["Power BI", "DAX", "Power Query", "Microsoft Lists", "SharePoint", "Power Automate", "RLS", "Executive Reporting"]
+    },
     {
       organization: "Society of Automotive Engineers – ITER",
       role: "Department Head",
