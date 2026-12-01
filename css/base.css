@@ -996,7 +996,32 @@ a:hover {
   position: relative;
   box-shadow: 0 0 8px var(--accent);
   width: 0%;
-  transition: width 1s ease-out;
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* Moving shimmer across the filled part so bars stay alive after filling */
+.progress-bar__fill--premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.progress-bar--filled .progress-bar__fill--premium::before {
+  opacity: 1;
+  animation: barShimmer 2.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes barShimmer {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar--filled .progress-bar__fill--premium::before { animation: none; opacity: 0; }
 }
 
 .progress-bar__fill--premium.high-proficiency {
