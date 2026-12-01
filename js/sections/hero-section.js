@@ -31,10 +31,7 @@ export function renderHeroSection(heroData) {
     position: 'absolute',
     inset: '0',
     zIndex: '0',
-    backgroundImage: `url('${backgroundImage}')`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center 20%',
-    backgroundRepeat: 'no-repeat'
+    backgroundImage: `url('${backgroundImage}')`
   });
 
   // Handle background image load failure: fallback to primary bg color
@@ -90,7 +87,9 @@ export function renderHeroSection(heroData) {
   });
 
   // Cycling typewriter for title phrases
-  const phrases = ['Windchill Engineer', 'PLM Systems Developer', 'Enterprise Tool Builder'];
+  const phrases = Array.isArray(heroData.titlePhrases) && heroData.titlePhrases.length > 0
+    ? heroData.titlePhrases
+    : ['Windchill Engineer', 'PLM Systems Developer', 'Enterprise Tool Builder'];
   const titleTextSpan = document.createElement('span');
   titleTextSpan.className = 'typewriter__text';
   const titleCursor = document.createElement('span');
@@ -298,7 +297,14 @@ export function renderHeroSection(heroData) {
     color: 'var(--highlight)',
     opacity: '0.7'
   });
-  statusStrip.innerHTML = '<span>● PLM Systems Active</span><span>● Enterprise Tools Deployed</span><span>● Debug Mode Enabled</span>';
+  const statusItems = Array.isArray(heroData.statusItems) && heroData.statusItems.length > 0
+    ? heroData.statusItems
+    : ['PLM Systems Active', 'Enterprise Tools Deployed', 'Debug Mode Enabled'];
+  statusItems.forEach(text => {
+    const span = document.createElement('span');
+    span.textContent = `● ${text}`;
+    statusStrip.appendChild(span);
+  });
 
   // Assemble content
   content.appendChild(nameHeading);
